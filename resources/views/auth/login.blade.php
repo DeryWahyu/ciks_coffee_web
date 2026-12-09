@@ -12,6 +12,42 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('components.user-messages')
     <style>
+        .login-page {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        @media (max-width: 79.99rem), (max-height: 46rem), (hover: none) and (pointer: coarse) {
+            .login-panel { padding-block: 1.5rem; }
+            .login-card { max-width: 26rem; }
+            .login-intro { margin-bottom: 1.5rem; }
+            .login-brand { margin-bottom: .75rem; }
+            .login-brand img { width: 7.5rem; height: 3rem; }
+            .login-intro h2 { font-size: 1.5rem; }
+            .login-intro p { margin-top: .5rem; font-size: .875rem; }
+            .login-controls { display: grid; gap: .875rem; }
+            .login-field { min-height: 3rem; }
+            .login-field input { padding-block: .625rem; }
+            .login-field button { width: 2.75rem; height: 2.75rem; }
+            .login-submit { min-height: 3rem; padding-block: .625rem; }
+            .login-footer { margin-top: 1.25rem; }
+        }
+
+        @media (max-height: 36rem) {
+            .login-panel { padding-block: .75rem; }
+            .login-intro { margin-bottom: .875rem; }
+            .login-brand { margin-bottom: .25rem; }
+            .login-brand img { width: 6.5rem; height: 2.25rem; }
+            .login-intro h2 { font-size: 1.25rem; }
+            .login-intro p { margin-top: .25rem; }
+            .login-controls { gap: .625rem; }
+            .login-field-label { margin-bottom: .25rem; }
+            .login-field, .login-submit { min-height: 2.75rem; }
+            .login-submit-row { padding-top: 0; }
+            .login-footer { margin-top: .75rem; }
+            .login-alert { margin-bottom: .625rem; padding: .5rem .75rem; }
+        }
+
         /* Custom animations */
         @keyframes fadeInUp {
             from {
@@ -55,6 +91,11 @@
         .animate-delay-5 { animation-delay: 0.5s; opacity: 0; }
         .animate-delay-6 { animation-delay: 0.6s; opacity: 0; }
 
+        /* Keep entrance animations from extending a short viewport. */
+        @media (max-height: 36rem), (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up, .animate-slide-in-left { animation: none; opacity: 1; }
+        }
+
         /* Button shimmer */
         .btn-shimmer {
             position: relative;
@@ -85,8 +126,8 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-white font-sans antialiased">
-    <div class="flex min-h-screen">
+<body class="bg-white font-sans antialiased">
+    <div class="login-page flex">
         {{-- Left Side - Coffee Shop Image --}}
         <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
             <img
@@ -115,11 +156,11 @@
         </div>
 
         {{-- Right Side - Login Form --}}
-        <div class="w-full lg:w-1/2 flex items-center justify-center bg-white px-6 py-12 sm:px-10 xl:px-14">
-            <div class="w-full max-w-[34rem]">
+        <div class="login-panel w-full lg:w-1/2 flex items-center justify-center bg-white px-6 py-12 sm:px-10 xl:px-14">
+            <div class="login-card w-full max-w-[34rem]">
                 {{-- Logo & Brand --}}
-                <div class="mb-9 text-center animate-fade-in-up animate-delay-1">
-                    <div class="flex items-center justify-center mb-6">
+                <div class="login-intro mb-9 text-center animate-fade-in-up animate-delay-1">
+                    <div class="login-brand flex items-center justify-center mb-6">
                         <x-brand-logo :wordmark="true" class="w-36 h-16" />
                         <h1 class="sr-only">
                             Ciks Coffee
@@ -136,7 +177,7 @@
 
                 {{-- Error Messages --}}
                 @if ($errors->any())
-                    <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl animate-fade-in-up" id="error-alert">
+                    <div class="login-alert mb-6 p-4 bg-red-50 border border-red-200 rounded-xl animate-fade-in-up" id="error-alert">
                         <div class="flex items-start gap-3">
                             <svg class="w-5 h-5 text-red-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
@@ -151,16 +192,16 @@
                 @endif
 
                 {{-- Login Form --}}
-                <form method="POST" action="{{ route('login') }}" class="space-y-5" id="login-form">
+                <form method="POST" action="{{ route('login') }}" class="login-controls grid gap-5" id="login-form">
                     @csrf
 
                     {{-- Email Field --}}
                     <div class="animate-fade-in-up animate-delay-2">
-                        <label for="email" class="block text-sm font-medium text-espresso mb-2">
+                        <label for="email" class="login-field-label block text-sm font-medium text-espresso mb-2">
                             Email<span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
                         </label>
                         <div class="rounded-2xl border border-latte bg-white transition-all duration-200 focus-within:border-espresso focus-within:ring-4 focus-within:ring-espresso/5">
-                            <div class="flex min-h-14 items-center gap-3 px-4">
+                            <div class="login-field flex min-h-14 items-center gap-3 px-4">
                                 <svg class="w-5 h-5 text-caramel shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
                                 </svg>
@@ -182,13 +223,13 @@
 
                     {{-- Password Field --}}
                     <div class="animate-fade-in-up animate-delay-3">
-                        <div class="mb-2">
+                        <div class="login-field-label mb-2">
                             <label for="password" class="block text-sm font-medium text-espresso">
                                 Password<span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
                             </label>
                         </div>
                         <div class="rounded-2xl border border-latte bg-white transition-all duration-200 focus-within:border-espresso focus-within:ring-4 focus-within:ring-espresso/5">
-                            <div class="flex min-h-14 items-center gap-3 pl-4 pr-1">
+                            <div class="login-field flex min-h-14 items-center gap-3 pl-4 pr-1">
                                 <svg class="w-5 h-5 text-caramel shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
                                 </svg>
@@ -229,11 +270,11 @@
                     </div>
 
                     {{-- Submit Button --}}
-                    <div class="pt-2 animate-fade-in-up animate-delay-5">
+                    <div class="login-submit-row pt-2 animate-fade-in-up animate-delay-5">
                         <button
                             type="submit"
                             id="login-button"
-                            class="btn-shimmer w-full flex min-h-14 items-center justify-center bg-espresso hover:bg-espresso-light text-white py-3.5 px-6 text-base font-semibold rounded-full shadow-lg shadow-espresso/10 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso active:scale-[0.98]"
+                            class="login-submit btn-shimmer w-full flex min-h-14 items-center justify-center bg-espresso hover:bg-espresso-light text-white py-3.5 px-6 text-base font-semibold rounded-full shadow-lg shadow-espresso/10 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso active:scale-[0.98]"
                         >
                             <span>Masuk</span>
                         </button>
@@ -241,7 +282,7 @@
                 </form>
 
                 {{-- Footer --}}
-                <div class="mt-8 animate-fade-in-up animate-delay-6">
+                <div class="login-footer mt-8 animate-fade-in-up animate-delay-6">
                     <p class="text-sm text-caramel-dark text-center">
                         Khusus pemilik dan karyawan.
                     </p>

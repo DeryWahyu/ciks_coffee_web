@@ -9,122 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @include('components.user-messages')
-    <style>
-        .login-page {
-            min-height: 100vh;
-            min-height: 100dvh;
-        }
-
-        @media (max-width: 79.99rem), (max-height: 46rem), (hover: none) and (pointer: coarse) {
-            .login-panel { padding-block: 1.5rem; }
-            .login-card { max-width: 26rem; }
-            .login-intro { margin-bottom: 1.5rem; }
-            .login-brand { margin-bottom: .75rem; }
-            .login-brand img { width: 7.5rem; height: 3rem; }
-            .login-intro h2 { font-size: 1.5rem; }
-            .login-intro p { margin-top: .5rem; font-size: .875rem; }
-            .login-controls { display: grid; gap: .875rem; }
-            .login-field { min-height: 3rem; }
-            .login-field input { padding-block: .625rem; }
-            .login-field button { width: 2.75rem; height: 2.75rem; }
-            .login-submit { min-height: 3rem; padding-block: .625rem; }
-            .login-footer { margin-top: 1.25rem; }
-        }
-
-        @media (max-height: 36rem) {
-            .login-panel { padding-block: .75rem; }
-            .login-intro { margin-bottom: .875rem; }
-            .login-brand { margin-bottom: .25rem; }
-            .login-brand img { width: 6.5rem; height: 2.25rem; }
-            .login-intro h2 { font-size: 1.25rem; }
-            .login-intro p { margin-top: .25rem; }
-            .login-controls { gap: .625rem; }
-            .login-field-label { margin-bottom: .25rem; }
-            .login-field, .login-submit { min-height: 2.75rem; }
-            .login-submit-row { padding-top: 0; }
-            .login-footer { margin-top: .75rem; }
-            .login-alert { margin-bottom: .625rem; padding: .5rem .75rem; }
-        }
-
-        /* Custom animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-
-        .animate-fade-in-up {
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-
-        .animate-slide-in-left {
-            animation: slideInLeft 0.6s ease-out forwards;
-        }
-
-        .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
-        .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
-        .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
-        .animate-delay-4 { animation-delay: 0.4s; opacity: 0; }
-        .animate-delay-5 { animation-delay: 0.5s; opacity: 0; }
-        .animate-delay-6 { animation-delay: 0.6s; opacity: 0; }
-
-        /* Keep entrance animations from extending a short viewport. */
-        @media (max-height: 36rem), (prefers-reduced-motion: reduce) {
-            .animate-fade-in-up, .animate-slide-in-left { animation: none; opacity: 1; }
-        }
-
-        /* Button shimmer */
-        .btn-shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-shimmer::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-            transition: left 0.5s ease;
-        }
-        .btn-shimmer:hover::after {
-            left: 100%;
-        }
-
-        /* Image overlay gradient */
-        .image-overlay {
-            background: linear-gradient(
-                to right,
-                rgba(27, 15, 11, 0.6) 0%,
-                rgba(27, 15, 11, 0.45) 50%,
-                rgba(27, 15, 11, 0.7) 100%
-            );
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/css/login.css', 'resources/js/login.js'])
 </head>
 <body class="bg-white font-sans antialiased">
     <div class="login-page flex">
@@ -242,7 +127,7 @@
                                     required
                                     autocomplete="current-password"
                                 >
-                                <button type="button" id="toggle-password" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-caramel hover:text-espresso transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso" aria-label="Tampilkan password" aria-controls="password" aria-pressed="false" onclick="togglePassword()">
+                                <button type="button" id="toggle-password" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-caramel hover:text-espresso transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso" aria-label="Tampilkan password" aria-controls="password" aria-pressed="false">
                                     <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -291,38 +176,5 @@
         </div>
     </div>
 
-    <script>
-        function togglePassword() {
-            const passwordInput = document.getElementById('password');
-            const eyeIcon = document.getElementById('eye-icon');
-            const eyeOffIcon = document.getElementById('eye-off-icon');
-            const toggle = document.getElementById('toggle-password');
-
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                eyeIcon.classList.add('hidden');
-                eyeOffIcon.classList.remove('hidden');
-                toggle.setAttribute('aria-label', 'Sembunyikan password');
-                toggle.setAttribute('aria-pressed', 'true');
-            } else {
-                passwordInput.type = 'password';
-                eyeIcon.classList.remove('hidden');
-                eyeOffIcon.classList.add('hidden');
-                toggle.setAttribute('aria-label', 'Tampilkan password');
-                toggle.setAttribute('aria-pressed', 'false');
-            }
-        }
-
-        // Auto-dismiss error alert after 5 seconds
-        const errorAlert = document.getElementById('error-alert');
-        if (errorAlert) {
-            setTimeout(() => {
-                errorAlert.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                errorAlert.style.opacity = '0';
-                errorAlert.style.transform = 'translateY(-10px)';
-                setTimeout(() => errorAlert.remove(), 500);
-            }, 5000);
-        }
-    </script>
 </body>
 </html>

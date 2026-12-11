@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'login_csp_report_only' => env('LOGIN_CSP_REPORT_ONLY', false),
 
     /*
     |--------------------------------------------------------------------------

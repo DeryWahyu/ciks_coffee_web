@@ -8,6 +8,8 @@ function load() {
     const context = { window: {}, document: { addEventListener: (event, callback) => { listeners[event] = callback; } }, SyntaxError };
     const source = readFileSync(new URL('../../resources/views/components/user-messages.blade.php', import.meta.url), 'utf8').replace(/<\/?script>/g, '');
     vm.runInNewContext(source, context);
+    const validation = readFileSync(new URL('../../resources/js/native-validation.js', import.meta.url), 'utf8');
+    vm.runInNewContext(validation, context);
     return { errors: context.window.CiksErrors, listeners };
 }
 

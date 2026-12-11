@@ -42,11 +42,11 @@
 
         {{-- Right Side - Login Form --}}
         <div class="login-panel w-full lg:w-1/2 flex items-center justify-center bg-white px-6 py-12 sm:px-10 xl:px-14">
-            <div class="login-card w-full max-w-[34rem]">
+            <div class="login-card w-full max-w-[30rem]">
                 {{-- Logo & Brand --}}
-                <div class="login-intro mb-9 text-center animate-fade-in-up animate-delay-1">
-                    <div class="login-brand flex items-center justify-center mb-6">
-                        <x-brand-logo :wordmark="true" class="w-36 h-16" />
+                <div class="login-intro mb-7 text-center animate-fade-in-up animate-delay-1">
+                    <div class="login-brand flex items-center justify-center mb-5">
+                        <x-brand-logo :wordmark="true" class="w-32 h-14" />
                         <h1 class="sr-only">
                             Ciks Coffee
                         </h1>
@@ -77,7 +77,7 @@
                 @endif
 
                 {{-- Login Form --}}
-                <form method="POST" action="{{ route('login') }}" class="login-controls grid gap-5" id="login-form">
+                <form method="POST" action="{{ route('login') }}" class="login-controls grid gap-4" id="login-form">
                     @csrf
 
                     {{-- Email Field --}}
@@ -86,7 +86,7 @@
                             Email<span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
                         </label>
                         <div class="rounded-2xl border border-latte bg-white transition-all duration-200 focus-within:border-espresso focus-within:ring-4 focus-within:ring-espresso/5">
-                            <div class="login-field flex min-h-14 items-center gap-3 px-4">
+                            <div class="login-field flex min-h-13 items-center gap-3 px-4">
                                 <svg class="w-5 h-5 text-caramel shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
                                 </svg>
@@ -96,7 +96,7 @@
                                     name="email"
                                     value="{{ old('email') }}"
                                     placeholder="nama@email.com"
-                                    class="min-w-0 w-full bg-transparent py-4 text-espresso placeholder-caramel-light text-base focus:outline-none"
+                                    class="min-w-0 w-full bg-transparent py-3.5 text-espresso placeholder-caramel-light text-base focus:outline-none"
                                     required
                                     autocomplete="email"
                                     autocapitalize="none"
@@ -114,7 +114,7 @@
                             </label>
                         </div>
                         <div class="rounded-2xl border border-latte bg-white transition-all duration-200 focus-within:border-espresso focus-within:ring-4 focus-within:ring-espresso/5">
-                            <div class="login-field flex min-h-14 items-center gap-3 pl-4 pr-1">
+                            <div class="login-field flex min-h-13 items-center gap-3 pl-4 pr-1">
                                 <svg class="w-5 h-5 text-caramel shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
                                 </svg>
@@ -123,7 +123,7 @@
                                     id="password"
                                     name="password"
                                     placeholder="Masukkan password"
-                                    class="min-w-0 w-full bg-transparent py-4 text-espresso placeholder-caramel-light text-base focus:outline-none"
+                                    class="min-w-0 w-full bg-transparent py-3.5 text-espresso placeholder-caramel-light text-base focus:outline-none"
                                     required
                                     autocomplete="current-password"
                                 >
@@ -159,7 +159,7 @@
                         <button
                             type="submit"
                             id="login-button"
-                            class="login-submit btn-shimmer w-full flex min-h-14 items-center justify-center bg-espresso hover:bg-espresso-light text-white py-3.5 px-6 text-base font-semibold rounded-full shadow-lg shadow-espresso/10 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso active:scale-[0.98]"
+                            class="login-submit btn-shimmer w-full flex min-h-13 items-center justify-center bg-espresso hover:bg-espresso-light text-white py-3 px-6 text-base font-semibold rounded-full shadow-lg shadow-espresso/10 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso active:scale-[0.98]"
                         >
                             <span>Masuk</span>
                         </button>
@@ -167,7 +167,7 @@
                 </form>
 
                 {{-- Footer --}}
-                <div class="login-footer mt-8 animate-fade-in-up animate-delay-6">
+                <div class="login-footer mt-6 animate-fade-in-up animate-delay-6">
                     <p class="text-sm text-caramel-dark text-center">
                         Khusus pemilik dan karyawan.
                     </p>

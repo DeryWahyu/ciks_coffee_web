@@ -5,13 +5,13 @@
 
 @media (max-width: 79.99rem), (max-height: 46rem), (hover: none) and (pointer: coarse) {
     .login-panel { padding-block: 1.5rem; }
-    .login-card { max-width: 26rem; }
-    .login-intro { margin-bottom: 1.5rem; }
+    .login-card { max-width: 24rem; }
+    .login-intro { margin-bottom: 1.25rem; }
     .login-brand { margin-bottom: .75rem; }
     .login-brand img { width: 7.5rem; height: 3rem; }
     .login-intro h2 { font-size: 1.5rem; }
     .login-intro p { margin-top: .5rem; font-size: .875rem; }
-    .login-controls { display: grid; gap: .875rem; }
+    .login-controls { gap: .75rem; }
     .login-field { min-height: 3rem; }
     .login-field input { padding-block: .625rem; }
     .login-field button { width: 2.75rem; height: 2.75rem; }
